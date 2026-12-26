@@ -1,4 +1,4 @@
-# TTS-CMS — ICT802 Academic Prototype
+# TTS-CMS — ICT802 Academic Prototype ##
 
 **Project:** That's the Spirit Catholic Memorabilia E-Commerce Management System  
 **Stack:** Python 3.11+, Flask, SQLAlchemy, PostgreSQL 16, Keycloak 26, Docker Compose  
