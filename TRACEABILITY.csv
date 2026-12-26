@@ -1,0 +1,15 @@
+Requirement,Implementation,Automated coverage,Manual evidence still required
+FR01 Keycloak authentication,Keycloak OIDC login/callback/logout with prompt=login,Not covered by isolated Flask tests,Successful login; invalid password; logout then fresh Keycloak sign-in
+FR02 Product browse/search/filter,/products search category occasion filters,test_public_catalogue,Search and each filter result screenshots
+FR03 Product details/cart,/product/<id> and cart add/update/remove; VIEW and CART_ADD events,test_product_detail_records_view_event; test_cart_add_records_event_and_updates_quantity; test_cart_update_and_remove,Add/update/remove workflow screenshot
+FR04 Simulated checkout,/checkout creates PENDING order with SIMULATED mode and audit record,test_customer_checkout_creates_order_and_audit,Order reference and database payment_mode evidence; confirm no payment/card fields
+FR05 Admin product/price/inventory,/admin/products create/update with admin role guard,test_customer_cannot_access_admin; test_admin_create_product_writes_audit; test_admin_product_update_writes_audit,Admin create/update screenshot and customer 403 evidence
+FR06 Approve/reject orders,/admin/orders decision; rejection restores stock,test_admin_approve_order; test_admin_reject_order_restores_stock,Approve/reject screenshots with decision actor/time and stock evidence
+FR07 Customer order history,/orders filtered by authenticated user,test_customer_order_history_is_scoped_to_user,Two distinct Keycloak customers and separate history screenshots
+FR08 Sales/conversion KPIs,Recorded ProductEvent VIEW/CART_ADD counts and order-derived KPIs,test_analytics_uses_recorded_events_and_displays_forecast,Reconcile counts against actions and synthetic source records
+FR09 Reproducible demand forecast,Seven-day moving-average baseline from order-date counts,Forecast displayed in analytics test,Run twice with unchanged dataset and retain matching output
+FR10 Administrative audit records,AuditLog entries for product create/update, order create and decisions,test_audit_page_has_empty_state_and_then_records; checkout and admin action tests,Populated audit page screenshot with actor/action/entity/time
+NFR Security,Role guard; customer-scoped cart/order queries; safe local redirects; secure cookie options,Role denial and data-isolation tests,Live Keycloak realm/role validation and security review
+NFR Performance,No performance claim encoded,Not covered,Measure agreed workload and p95 response time
+NFR Accessibility,Responsive layout and semantic HTML baseline,Not covered,Perform WCAG 2.2 AA audit; report only verified results
+NFR Data integrity,SQL constraints; checkout stock revalidation; transaction rollback,Checkout and rejection stock tests,Database constraint and concurrency checks
