@@ -4,7 +4,7 @@
 **Stack:** Python 3.11+, Flask, SQLAlchemy, PostgreSQL 16, Keycloak 26, Docker Compose  
 **Data:** Synthetic/demo data only. Checkout is simulated; no real payment is collected.
 
-## 1. Included features
+## 1. Included features ##
 
 ### Customer portal
 - Keycloak sign-in (OIDC) and sign-out; local demo authentication is available only when `AUTH_MODE=demo`.
